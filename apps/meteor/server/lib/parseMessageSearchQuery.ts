@@ -249,14 +249,16 @@ class MessageSearchQueryParser {
 		}
 
 		if (/^\/.+\/[imxs]*$/.test(text)) {
-			const r = text.split('/');
+			const lastSlash = text.lastIndexOf('/');
+			const pattern = text.slice(1, lastSlash);
+			const flags = text.slice(lastSlash + 1);
 
 			// We remove the 'x' flag that JS does not support but Mongo does
-			new RegExp(r[1], r[2].replace(/x/g, ''));
+			new RegExp(pattern, flags.replace(/x/g, ''));
 
 			this.query.msg = {
-				$regex: r[1],
-				$options: r[2],
+				$regex: pattern,
+				$options: flags,
 			};
 		} else if (this.forceRegex) {
 			new RegExp(text, 'i');
