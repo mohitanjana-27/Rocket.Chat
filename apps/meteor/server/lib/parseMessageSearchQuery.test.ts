@@ -200,6 +200,26 @@ describe('parseMessageSearchQuery', () => {
 			query: { $text: { $search: 'hello world' } },
 			options: { projection: { score: { $meta: 'textScore' } }, sort: { ts: -1, _id: -1 }, skip: 0, limit: 20 },
 		},
+		{
+			text: '/docs/i',
+			query: { msg: { $regex: 'docs', $options: 'i' } },
+			options: { projection: {}, sort: { ts: -1 }, skip: 0, limit: 20 },
+		},
+		{
+			text: '/docs\\/api/i',
+			query: { msg: { $regex: 'docs\\/api', $options: 'i' } },
+			options: { projection: {}, sort: { ts: -1 }, skip: 0, limit: 20 },
+		},
+		{
+			text: '/docs\\/api/',
+			query: { msg: { $regex: 'docs\\/api', $options: '' } },
+			options: { projection: {}, sort: { ts: -1 }, skip: 0, limit: 20 },
+		},
+		{
+			text: '/docs\\/api\\/v1/imx',
+			query: { msg: { $regex: 'docs\\/api\\/v1', $options: 'imx' } },
+			options: { projection: {}, sort: { ts: -1 }, skip: 0, limit: 20 },
+		},
 	].forEach(({ text, query: expectedQuery, options: expectedOptions }) => {
 		it(`should parse ${JSON.stringify(text)}`, () => {
 			const { query, options } = parseMessageSearchQuery(text, params);
